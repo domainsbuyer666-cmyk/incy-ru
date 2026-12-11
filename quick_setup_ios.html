@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incy — быстрый старт iOS и macOS</title>
+  <meta name="description" content="Как установить Incy на iPhone и Mac: App Store, сетевое расширение, регион аккаунта." />
+  <link rel="icon" href="./static/images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <a class="brand" href="./index.html">
+        <img src="./static/images/logo.svg" alt="" width="28" height="28" />
+        <span>Incy — руководство</span>
+      </a>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2>Навигация</h2>
+        <a href="./index.html">Главная</a>
+        <a href="./quick_setup_windows.html">Быстрый старт Windows</a>
+        <a href="./quick_setup_android.html">Быстрый старт Android</a>
+        <a href="./quick_setup_ios.html" class="active">Быстрый старт iOS / macOS</a>
+        <a href="./subscription.html">Подписка и импорт</a>
+        <a href="./routing.html">Маршрутизация</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./download.html">Скачать Incy</a>
+      </aside>
+      <main>
+        
+        <section class="hero">
+          <h1>Быстрый старт: iOS / macOS</h1>
+          <p class="lead">На Apple-платформах Incy ставится из App Store и поднимает сетевое расширение. Без разрешения на профиль туннель не стартует.</p>
+        </section>
+        <section class="panel">
+          <h2>iPhone / iPad / Apple TV</h2>
+          <ol class="steps">
+            <li>Откройте App Store и найдите Incy от LLC ITDEV (или перейдите по ссылке со страницы <a href="./download.html">Скачать</a>).</li>
+            <li>Если приложения нет — смените регион Apple ID или используйте уже установленную копию.</li>
+            <li>Добавьте подписку, подтвердите добавление VPN-конфигурации в системе.</li>
+            <li>Включите подключение с нужным узлом.</li>
+          </ol>
+          <div class="callout warn">
+            Удаление Incy с iPhone при недоступном App Store в вашем регионе = риск остаться без способа поставить его обратно. Обновляйте, не сносите «для чистоты».
+          </div>
+        </section>
+        <section class="panel">
+          <h2>macOS</h2>
+          <ol class="steps">
+            <li>Вариант A: App Store (часто удобнее для Apple Silicon).</li>
+            <li>Вариант B: DMG с GitHub — arm64 или Intel, см. <a href="./download.html">загрузки</a>.</li>
+            <li>Разрешите системное расширение / VPN-профиль, когда macOS спросит.</li>
+            <li>Импортируйте подписку и подключитесь так же, как на iOS.</li>
+          </ol>
+        </section>
+        <section class="panel">
+          <h2>После оплаты у провайдера</h2>
+          <p>Incy не показывает «купить тариф» внутри себя как витрину серверов. Ссылку подписки вы берёте там, где оформляли доступ, и только импортируете. Если список пуст — проблема на стороне ссылки/кабинета, не «сломался App Store».</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Incy Manual RUS · неофициальный гайд по клиенту Incy.</p>
+          <p>Официал: <a href="https://incy.cc" target="_blank" rel="noopener">incy.cc</a> ·
+          релизы: <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener">INCY-DEV/incy-platforms</a> ·
+          канал: <a href="https://t.me/incy_public" target="_blank" rel="noopener">@incy_public</a></p>
+          <p class="muted">Последнее обновление: 11.12.2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const btn = document.getElementById('menuBtn');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      btn.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

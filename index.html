@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incy — руководство по настройке</title>
+  <meta name="description" content="Русское руководство по клиенту Incy: установка, подписка, маршрутизация и типовые ошибки." />
+  <link rel="icon" href="./static/images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <a class="brand" href="./index.html">
+        <img src="./static/images/logo.svg" alt="" width="28" height="28" />
+        <span>Incy — руководство</span>
+      </a>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2>Навигация</h2>
+        <a href="./index.html" class="active">Главная</a>
+        <a href="./quick_setup_windows.html">Быстрый старт Windows</a>
+        <a href="./quick_setup_android.html">Быстрый старт Android</a>
+        <a href="./quick_setup_ios.html">Быстрый старт iOS / macOS</a>
+        <a href="./subscription.html">Подписка и импорт</a>
+        <a href="./routing.html">Маршрутизация</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./download.html">Скачать Incy</a>
+      </aside>
+      <main>
+        
+        <section class="hero">
+          <h1>Добро пожаловать в руководство по Incy</h1>
+          <p class="lead">Incy — бесплатный мультиплатформенный <strong>proxy-клиент</strong> на базе Xray-core. Сам по себе серверы не выдаёт: вы добавляете свою ссылку подписки или конфиг, и приложение поднимает туннель до ваших узлов.</p>
+          <div class="callout">
+            <strong>Важно:</strong> это неофициальный русский гайд. Скачивать программу нужно только из официальных источников — страница «Скачать Incy». Ключи и оплату подписки этот сайт не продаёт.
+          </div>
+          <p>Поддерживаемые протоколы: VLESS (Reality), VMess, Trojan, Shadowsocks, Hysteria2, SOCKS5, WireGuard. Есть импорт по ссылке и QR, профили маршрутизации, раздельный DNS, kill switch, на Android — per-app proxy.</p>
+        </section>
+
+        <section class="panel">
+          <h2>С чего начать</h2>
+          <ol class="steps">
+            <li>Скачайте Incy для своей платформы с официальной страницы загрузок.</li>
+            <li>Получите ссылку подписки у своего провайдера (или свой Xray-конфиг).</li>
+            <li>Импортируйте ссылку в приложении и нажмите подключение.</li>
+            <li>Если трафик «ломается» только на части сайтов — смотрите раздел про маршрутизацию и DNS.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Разделы руководства</h2>
+          <div class="card-grid">
+            <a class="card" href="./quick_setup_windows.html"><strong>Быстрый старт Windows</strong><span>Установка, импорт подписки, первое подключение.</span></a>
+            <a class="card" href="./quick_setup_android.html"><strong>Быстрый старт Android</strong><span>Google Play / APK, VpnService, per-app.</span></a>
+            <a class="card" href="./quick_setup_ios.html"><strong>Быстрый старт iOS / macOS</strong><span>App Store, сетевое расширение, нюансы региона.</span></a>
+            <a class="card" href="./subscription.html"><strong>Подписка и импорт</strong><span>URL, QR, share-ссылки, пустой список узлов.</span></a>
+            <a class="card" href="./routing.html"><strong>Маршрутизация</strong><span>Proxy / Direct / Block и типичные сценарии.</span></a>
+            <a class="card" href="./faq.html"><strong>FAQ</strong><span>Частые ошибки и что проверить по шагам.</span></a>
+            <a class="card" href="./download.html"><strong>Скачать Incy</strong><span>Официальные ссылки для всех платформ.</span></a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Что такое Incy простыми словами</h2>
+          <p>Удобная аналогия: Incy — плеер, а подписка — плейлист. Без плейлиста экран пустой, и это нормально. Клиент шифрует трафик до ваших серверов; где эти серверы и какой у них лимит — решает провайдер конфигурации, не иконка приложения.</p>
+          <p>Официальная документация для разработчиков и интеграций: <a href="https://docs.incy.cc" target="_blank" rel="noopener">docs.incy.cc</a>. Этот гайд заточен под обычную настройку «скачал → добавил ссылку → подключился».</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Incy Manual RUS · неофициальный гайд по клиенту Incy.</p>
+          <p>Официал: <a href="https://incy.cc" target="_blank" rel="noopener">incy.cc</a> ·
+          релизы: <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener">INCY-DEV/incy-platforms</a> ·
+          канал: <a href="https://t.me/incy_public" target="_blank" rel="noopener">@incy_public</a></p>
+          <p class="muted">Последнее обновление: 11.12.2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const btn = document.getElementById('menuBtn');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      btn.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

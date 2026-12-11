@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Маршрутизация в Incy</title>
+  <meta name="description" content="Как устроены профили маршрутизации Incy: proxy, direct, block, DNS и типичные сценарии." />
+  <link rel="icon" href="./static/images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <a class="brand" href="./index.html">
+        <img src="./static/images/logo.svg" alt="" width="28" height="28" />
+        <span>Incy — руководство</span>
+      </a>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2>Навигация</h2>
+        <a href="./index.html">Главная</a>
+        <a href="./quick_setup_windows.html">Быстрый старт Windows</a>
+        <a href="./quick_setup_android.html">Быстрый старт Android</a>
+        <a href="./quick_setup_ios.html">Быстрый старт iOS / macOS</a>
+        <a href="./subscription.html">Подписка и импорт</a>
+        <a href="./routing.html" class="active">Маршрутизация</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./download.html">Скачать Incy</a>
+      </aside>
+      <main>
+        
+        <section class="hero">
+          <h1>Маршрутизация</h1>
+          <p class="lead">Маршрутизация решает, какой трафик идёт в туннель, какой напрямую, какой режется. В Incy это профили с правилами по доменам/IP и отдельными DNS для «удалённых» и «домашних» запросов.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Три базовых действия</h2>
+          <ul>
+            <li><strong>Proxy</strong> — через выбранный узел.</li>
+            <li><strong>Direct</strong> — напрямую, без туннеля.</li>
+            <li><strong>Block</strong> — запретить.</li>
+          </ul>
+          <p>Новичкам обычно хватает профиля «по умолчанию» от приложения или набора правил от провайдера. Лезть в ручные правила имеет смысл, когда «всё включено, но банк/госсайт/стриминг ведёт себя странно».</p>
+        </section>
+
+        <section class="panel">
+          <h2>Типичные сценарии</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Задача</th><th>Идея настройки</th></tr></thead>
+              <tbody>
+                <tr><td>Нужны только зарубежные сервисы</td><td>Зарубежные домены → Proxy, локальные/гос → Direct.</td></tr>
+                <tr><td>Ломается оплата / госуслуги</td><td>Часто помогает Direct для этих доменов + корректный «домашний» DNS.</td></tr>
+                <tr><td>Утекает DNS</td><td>Проверьте, что DNS для proxy-трафика идёт туда, куда задумано профилем, а не в системный резолвер провайдера.</td></tr>
+                <tr><td>Нужно гнать только часть приложений</td><td>На Android смотрите per-app proxy; на десктопе — правила по process name, если доступны в вашей сборке.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            Совет: меняйте по одному параметру и проверяйте. Одновременный сброс DNS, режима TUN и набора правил потом невозможно диагностировать.
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>DPI и фрагментация</h2>
+          <p>Incy умеет TLS fragmentation (дробление ClientHello). Это опция на случай, когда обычный TLS до узла режется посередине. Включайте осознанно и сравнивайте до/после на той же сети.</p>
+          <p>Техническая справка для интеграторов: <a href="https://docs.incy.cc" target="_blank" rel="noopener">docs.incy.cc</a>.</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Incy Manual RUS · неофициальный гайд по клиенту Incy.</p>
+          <p>Официал: <a href="https://incy.cc" target="_blank" rel="noopener">incy.cc</a> ·
+          релизы: <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener">INCY-DEV/incy-platforms</a> ·
+          канал: <a href="https://t.me/incy_public" target="_blank" rel="noopener">@incy_public</a></p>
+          <p class="muted">Последнее обновление: 11.12.2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const btn = document.getElementById('menuBtn');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      btn.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

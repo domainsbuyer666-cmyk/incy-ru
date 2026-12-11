@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подписка и импорт в Incy</title>
+  <meta name="description" content="Как добавить подписку в Incy: URL, QR, share-ссылка, почему список серверов пустой." />
+  <link rel="icon" href="./static/images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <a class="brand" href="./index.html">
+        <img src="./static/images/logo.svg" alt="" width="28" height="28" />
+        <span>Incy — руководство</span>
+      </a>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2>Навигация</h2>
+        <a href="./index.html">Главная</a>
+        <a href="./quick_setup_windows.html">Быстрый старт Windows</a>
+        <a href="./quick_setup_android.html">Быстрый старт Android</a>
+        <a href="./quick_setup_ios.html">Быстрый старт iOS / macOS</a>
+        <a href="./subscription.html" class="active">Подписка и импорт</a>
+        <a href="./routing.html">Маршрутизация</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="./download.html">Скачать Incy</a>
+      </aside>
+      <main>
+        
+        <section class="hero">
+          <h1>Подписка и импорт</h1>
+          <p class="lead">Incy умеет подтягивать список узлов по ссылке подписки, QR и share-ссылкам протоколов. Без этого шага подключать нечего.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Что нужно заранее</h2>
+          <ul>
+            <li>Рабочая ссылка подписки от провайдера (обычно начинается с <span class="kbd">https://</span>) либо готовый share-URI вроде <span class="kbd">vless://</span> / <span class="kbd">ss://</span>.</li>
+            <li>Понимание, что срок, лимит устройств и состав серверов задаёт провайдер, не приложение.</li>
+          </ul>
+          <div class="callout">
+            Этот гайд не выдаёт ключи. Если у вас свой сервис — берите URL из его кабинета/бота. Если настраиваете свой Xray — можно импортировать полный JSON.
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>Типовой сценарий</h2>
+          <ol class="steps">
+            <li>Откройте Incy → раздел добавления конфигурации / подписки.</li>
+            <li>Вставьте URL из буфера или отсканируйте QR.</li>
+            <li>Дождитесь обновления списка. При ошибке сети приложение обычно пишет причину рядом с подпиской.</li>
+            <li>Выберите узел (или автовыбор, если доступен) и включите подключение.</li>
+            <li>Проверьте внешний IP на сайте «кто я» и откройте нужный сервис.</li>
+          </ol>
+        </section>
+
+        <section class="panel">
+          <h2>Пустой список узлов</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Симптом</th><th>Что проверить</th></tr></thead>
+              <tbody>
+                <tr><td>Подписка добавилась, серверов 0</td><td>Ссылка просрочена, тариф закончился, или провайдер режет по User-Agent. Обновите подписку, сверьте кабинет.</td></tr>
+                <tr><td>Ошибка DNS / timeout на обновлении</td><td>Текущая сеть режет домен подписки. Смените Wi‑Fi/LTE или временно другой DNS, повторите update.</td></tr>
+                <tr><td>Импорт «проглатывается», но не коннектится</td><td>Узел жив в списке, но протокол/порт режется. Попробуйте другой сервер той же подписки, включите логи в настройках.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Подробнее про разделение трафика после успешного импорта — в разделе <a href="./routing.html">Маршрутизация</a>.</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Incy Manual RUS · неофициальный гайд по клиенту Incy.</p>
+          <p>Официал: <a href="https://incy.cc" target="_blank" rel="noopener">incy.cc</a> ·
+          релизы: <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener">INCY-DEV/incy-platforms</a> ·
+          канал: <a href="https://t.me/incy_public" target="_blank" rel="noopener">@incy_public</a></p>
+          <p class="muted">Последнее обновление: 11.12.2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const btn = document.getElementById('menuBtn');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      btn.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

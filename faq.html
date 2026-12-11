@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ по Incy</title>
+  <meta name="description" content="Частые вопросы по Incy: бесплатность, пустая подписка, App Store, логи, kill switch." />
+  <link rel="icon" href="./static/images/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./static/css/site.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" type="button" id="menuBtn" aria-label="Открыть меню">☰</button>
+      <a class="brand" href="./index.html">
+        <img src="./static/images/logo.svg" alt="" width="28" height="28" />
+        <span>Incy — руководство</span>
+      </a>
+    </div>
+  </header>
+  <div class="overlay" id="overlay"></div>
+  <div class="wrap">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <h2>Навигация</h2>
+        <a href="./index.html">Главная</a>
+        <a href="./quick_setup_windows.html">Быстрый старт Windows</a>
+        <a href="./quick_setup_android.html">Быстрый старт Android</a>
+        <a href="./quick_setup_ios.html">Быстрый старт iOS / macOS</a>
+        <a href="./subscription.html">Подписка и импорт</a>
+        <a href="./routing.html">Маршрутизация</a>
+        <a href="./faq.html" class="active">FAQ</a>
+        <a href="./download.html">Скачать Incy</a>
+      </aside>
+      <main>
+        
+        <section class="hero">
+          <h1>Часто задаваемые вопросы</h1>
+          <p class="lead">Короткие ответы без воды. Если проблема повторяется — снимите логи из настроек и отправьте в официальный фидбек.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Про приложение</h2>
+          <h3>Incy бесплатный?</h3>
+          <p>Да, клиент бесплатный. Платить обычно нужно провайдеру серверов/подписки, если вы ими пользуетесь. Донаты разработчикам — добровольно, через их официальные ссылки.</p>
+          <h3>Это сервис с готовыми серверами?</h3>
+          <p>Нет. Incy — программа-клиент. Серверы вы приносите сами ссылкой подписки или конфигом.</p>
+          <h3>Где писать о багах?</h3>
+          <p>Только <a href="https://feedback.incy.cc" target="_blank" rel="noopener">feedback.incy.cc</a>. Сообщения в случайные чаты легко теряются.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Установка и магазины</h2>
+          <h3>Не нахожу Incy в App Store</h3>
+          <p>Проверьте регион Apple ID. Если приложения нет — используйте ID другой страны или продолжайте на Android/Windows/GitHub-сборках. См. <a href="./download.html">Скачать Incy</a>.</p>
+          <h3>Можно ли ставить APK не из Play?</h3>
+          <p>Да, официальный APK лежит в GitHub Releases. Включайте установку из неизвестных источников только на время установки и сверяйте источник.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Подключение</h2>
+          <h3>После установки «ничего нет»</h3>
+          <p>Нет подписки. Добавьте URL — см. <a href="./subscription.html">Подписка и импорт</a>.</p>
+          <h3>Подписка не обновляется</h3>
+          <p>Сеть режет домен обновления, ссылка устарела, или упёрлись в лимит устройств у провайдера. Обновите ссылку в кабинете, смените сеть, повторите.</p>
+          <h3>Туннель включается, сайты не открываются</h3>
+          <p>Смените узел, проверьте системное время, попробуйте другой режим маршрутизации, гляньте DNS. На Android подтвердите запрос VpnService.</p>
+          <h3>Зачем kill switch?</h3>
+          <p>Если туннель упал, kill switch не даёт трафику «выпасть» в открытую сеть. Удобно в публичном Wi‑Fi; на домашней сети иногда мешает диагностике — временно отключайте, чтобы понять источник проблемы.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Безопасность</h2>
+          <p>Ключи и список серверов по задумке остаются на устройстве. Мобильные сборки могут слать crash-репорты (Crashlytics); desktop без телеметрии — по заявлению разработчиков. Всё равно скачивайте только официальные бинарники.</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Incy Manual RUS · неофициальный гайд по клиенту Incy.</p>
+          <p>Официал: <a href="https://incy.cc" target="_blank" rel="noopener">incy.cc</a> ·
+          релизы: <a href="https://github.com/INCY-DEV/incy-platforms/releases" target="_blank" rel="noopener">INCY-DEV/incy-platforms</a> ·
+          канал: <a href="https://t.me/incy_public" target="_blank" rel="noopener">@incy_public</a></p>
+          <p class="muted">Последнее обновление: 11.12.2026</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+      const btn = document.getElementById('menuBtn');
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+      function open() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+      btn.addEventListener('click', () => sidebar.classList.contains('open') ? close() : open());
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>
